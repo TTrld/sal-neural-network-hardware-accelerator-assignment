@@ -5,7 +5,7 @@ RTL design projects and problem sets for neural-network hardware accelerators.
 ## Projects
 
 - `T1/T1_MAC_unit/T1_MAC_unit.xpr` — Vivado project for a SystemVerilog multiply-accumulate unit.
-- `T2/` — reserved for the next project.
+- `T2/` — AXI4-Lite CSR wrapper and simulation for the T1 MAC.
 
 Open a project's `.xpr` file in Vivado. Generated build and simulation files are excluded by `.gitignore`; project sources and constraints remain tracked.
 
@@ -44,4 +44,4 @@ Vivado must be available as `vivado` on `PATH` or through the `VIVADO` environme
 .\.venv\bin\python.exe .\run_mac_flow.py --n 8 --acc-width 20 --tests 100 --seed 42 --vivado "C:\AMDDesignTools\2026.1\Vivado\bin\vivado.bat"
 ```
 
-`--acc-width` defaults to `16 + ceil(log2(N))`; `--seed` makes generated vectors repeatable. The report lists PASS/FAIL, reset and valid inputs, weights and activations, and expected versus actual outputs for every cycle. A successful run ends with `OVERALL: PASS`. The Tcl flow runs synthesis and behavioral simulation; it does not run implementation or create a bitstream.
+`--acc-width` defaults to `16 + ceil(log2(N))`; `--seed` makes generated vectors repeatable. The `result.txt` report lists PASS/FAIL, reset and valid inputs, weights and activations, and expected versus actual outputs for every cycle, followed by FPGA utilization counts and percentages for LUTs, registers, block RAM, DSPs, and bonded I/O. A detailed Vivado utilization report is also saved as `utilization.rpt`. A successful run ends with `OVERALL: PASS`. The Tcl flow runs synthesis and behavioral simulation; it does not run implementation or create a bitstream.

@@ -37,6 +37,23 @@ if {[string first "Complete" $synth_status] < 0} {
 }
 puts "Synthesis completed for N=$n, ACC_W=$acc_width."
 
+set utilization_report [file join $build_dir utilization.rpt]
+open_run synth_1
+report_utilization -file $utilization_report
+close_design
+
+set resource_rows {}
+set utilization_stream [open $utilization_report r]
+while {[gets $utilization_stream line] >= 0} {
+    if {[regexp {^\|[[:space:]]*(Slice LUTs\*?|Slice Registers|Block RAM Tile|DSPs|Bonded IOB)[[:space:]]*\|[[:space:]]*([0-9,]+)[[:space:]]*\|[[:space:]]*[0-9,]+[[:space:]]*\|[[:space:]]*[0-9,]+[[:space:]]*\|[[:space:]]*([0-9,]+)[[:space:]]*\|[[:space:]]*([0-9.]+)[[:space:]]*\|$} $line -> resource used available percent]} {
+        lappend resource_rows [list [string trimright $resource *] $used $available $percent]
+    }
+}
+close $utilization_stream
+if {[llength $resource_rows] != 5} {
+    error "Could not read all FPGA resource rows from $utilization_report"
+}
+
 add_files -fileset sim_1 $testbench_file
 set_property top mac_unit_vector_tb [get_filesets sim_1]
 set result_file [file join $build_dir result.txt]
@@ -63,7 +80,19 @@ close $result_stream
 if {[string first "OVERALL: PASS" $result_text] < 0} {
     error "RTL comparison failed; inspect $result_file"
 }
+
+set result_stream [open $result_file a]
+puts $result_stream ""
+puts $result_stream "FPGA resource utilization (post-synthesis, part [get_property PART [current_project]])"
+puts $result_stream "Resource | Used | Available | Utilization (%)"
+foreach resource_row $resource_rows {
+    lassign $resource_row resource used available percent
+    puts $result_stream "$resource | $used | $available | $percent"
+}
+close $result_stream
+
 close_sim -force
 
 puts "Simulation completed successfully; report: $result_file"
+puts "Utilization report: $utilization_report"
 close_project
