@@ -22,8 +22,8 @@
 
 module mac_unit #(
 
-    parameter int N = 4,
-    parameter int ACC_W = 16 + $clog2(N)
+    parameter int N = 4,//defines the length of the input vectors == multiplications performed by the MAC unit.
+    parameter int ACC_W = 16 + $clog2(N) //defines the width of the accumulator and final output
 )(
     input  logic clk,
     input  logic rst_n,

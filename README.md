@@ -11,12 +11,12 @@ Open a project's `.xpr` file in Vivado. Generated build and simulation files are
 
 ## T1 MAC reference model
 
-`T1/T1_MAC_unit/python/mac_unit_reference.py` is a cycle-accurate Python reference for `mac_unit.sv`. It models the signed INT8 multipliers, padded balanced adder tree, configured accumulator-width wrapping, synchronous active-low reset, and `valid_out` pipeline.
+`T1/python/mac_unit_reference.py` is a cycle-accurate Python reference for `mac_unit.sv`. It models the signed INT8 multipliers, padded balanced adder tree, configured accumulator-width wrapping, synchronous active-low reset, and `valid_out` pipeline.
 
 Run its unit tests from the model directory:
 
 ```powershell
-cd T1\T1_MAC_unit\python
+cd T1\python
 python -m unittest -v
 ```
 
@@ -27,3 +27,21 @@ Get-Content vectors.jsonl | python mac_unit_reference.py --n 4
 ```
 
 The model can also be imported as `MacUnitModel` and advanced with `tick(...)` from another test script. Its default parameters match the RTL defaults (`N=4`, `ACC_W=16+ceil(log2(N))`).
+
+### One-command Vivado synthesis and comparison
+
+`T1/python/run_mac_flow.py` generates seeded random vectors and their expected outputs with the Python model, creates an isolated Vivado build, synthesizes the MAC with the selected parameters, then runs the vector-driven RTL testbench to compare every simulated cycle. The original Vivado project is not modified. Generated projects, logs, vectors, and a `result.txt` report are saved under `T1/python/build/test_<date>_<time>/`.
+
+From `T1\python`, run:
+
+```powershell
+.\.venv\bin\python.exe .\run_mac_flow.py --n 8 --acc-width 20 --tests 100 --seed 42
+```
+
+Vivado must be available as `vivado` on `PATH` or through the `VIVADO` environment variable. Alternatively, pass its batch executable explicitly:
+
+```powershell
+.\.venv\bin\python.exe .\run_mac_flow.py --n 8 --acc-width 20 --tests 100 --seed 42 --vivado "C:\AMDDesignTools\2026.1\Vivado\bin\vivado.bat"
+```
+
+`--acc-width` defaults to `16 + ceil(log2(N))`; `--seed` makes generated vectors repeatable. The report lists PASS/FAIL, reset and valid inputs, weights and activations, and expected versus actual outputs for every cycle. A successful run ends with `OVERALL: PASS`. The Tcl flow runs synthesis and behavioral simulation; it does not run implementation or create a bitstream.
