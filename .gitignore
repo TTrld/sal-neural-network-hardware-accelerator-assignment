@@ -20,3 +20,8 @@
 *.nky
 *.vds
 *.rpt
+
+# Python generated files
+.venv/
+__pycache__/
+*.py[cod]
