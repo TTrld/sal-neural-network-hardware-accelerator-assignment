@@ -1,5 +1,13 @@
 # T2: AXI4-Lite CSR for the MAC
 
+## Assignment description
+
+Wrap the T1 dot-product engine in a memory-mapped control and status interface using `N=4` by default. Define a register map with addresses or byte offsets for the eight input values, start control, status, and final result, including widths, access permissions, reset values, and bit fields.
+
+Implement a custom memory-mapped interface and controller state machine covering input loading, start, computation, and result availability. Document reset behavior, completion reporting, and behavior for input writes or a new start request while the unit is busy.
+
+The deliverables are integrated RTL, a self-checking testbench, the register map, an FSM description or diagram, and a system block diagram. The testbench must write inputs, start the calculation, check completion, read and verify the result, and test reset and busy behavior.
+
 This exercise wraps the unchanged T1 `mac_unit` in an AXI4-Lite slave. The wrapper defaults to `N=8` and `ACC_W=19`; both are parameters. With the 8-bit AXI address used by the test flow, `N` can range from 1 to 120.
 
 ## Register map
