@@ -46,8 +46,7 @@ if {[string first "Complete" $synth_status] < 0} {
 open_run synth_1
 write_verilog -force [file join $build_dir "mac_unit_n${n}.v"]
 report_utilization -file [file join $build_dir utilization.rpt]
-close_design
-close_project
 
 puts "Synthesis complete: N=$n, ACC_W=$acc_width"
 puts "Build directory: $build_dir"
+puts "The synthesized design and project are left open in Vivado."
