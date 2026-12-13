@@ -55,11 +55,11 @@ flowchart TB
         ADD0["Adder 1<br/>P0 + P1"]
         ADD1["Adder 2<br/>P2 + P3"]
 
-        R4[["Register S0<br/>18 bits"]]
-        R5[["Register S1<br/>18 bits"]]
+        R4[["Register S0<br/>17 bits"]]
+        R5[["Register S1<br/>17 bits"]]
 
-        ADD0 -->|"18 bits"| R4
-        ADD1 -->|"18 bits"| R5
+        ADD0 -->|"17 bits"| R4
+        ADD1 -->|"17 bits"| R5
     end
 
     subgraph S3["STAGE 3 — FINAL ACCUMULATION"]
@@ -121,8 +121,8 @@ flowchart TB
 | Activation inputs | 4 | 8 bits each |
 | Multipliers | 4 | 8 × 8 bits |
 | Product registers | 4 | 16 bits each |
-| Partial-sum adders | 2 | 18 bits |
-| Partial-sum registers | 2 | 18 bits each |
+| Partial-sum adders | 2 | 17 bits |
+| Partial-sum registers | 2 | 17 bits each |
 | Final adder | 1 | 18 bits |
 | Output register | 1 | 18 bits |
 
@@ -133,10 +133,10 @@ flowchart TB
 - **Stage 3:** One final addition followed by an 18-bit output register.
 - **Latency:** 3 registered stages, with the first output valid two clock periods after the input sampling edge.
 - **Throughput:** One dot product per clock cycle after pipeline filling.
-```
 
 
-## Pipeline characteristics and data flow
+
+<!-- ## Pipeline characteristics and data flow
 
 <table>
 <tr>
@@ -163,7 +163,7 @@ flowchart TB
 
 </td>
 </tr>
-</table>
+</table> -->
 
 ## Throughput
 
@@ -187,7 +187,7 @@ The pipeline can therefore produce **100 million dot products per second**, assu
 
 Set `mac_unit_tb_maxthroughput.sv` as the Vivado simulation top to verify back-to-back operation. The test sends 20 transactions on consecutive rising-edge clock periods using a 100 MHz clock. An independent reference calculation queues each expected dot product, then a scoreboard compares every `valid_out` result in order.
 
-The test also reports the 10 ns input interval and the theoretical 100 million results-per-second throughput. A result for every transaction and no scoreboard errors indicates that the pipeline sustains one accepted input and one valid result per clock cycle.
+The test also reports the 10 ns input interval and the theoretical 100 million results-per-second throughput.
 
 ## Vivado project
 
