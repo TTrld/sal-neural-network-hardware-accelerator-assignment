@@ -145,7 +145,38 @@ module mac_peripheral_tb;
         wait_done();
         check_result(32'sd30);
 
-        // A second operation proves that new inputs can be loaded after DONE.
+        // Reset during a second operation aborts it and clears all registers.
+        $display("[%0.0f ns] Reset-abort test: starting a calculation", $realtime);
+        bus_write(8'h20, 32'd1);
+        bus_read(8'h24, read_value);
+        if (read_value[0] !== 1'b1)
+            $fatal(1, "BUSY was not asserted before mid-calculation reset");
+
+        $display("[%0.0f ns] Asserting reset while BUSY", $realtime);
+        @(negedge clk);
+        rst_n = 1'b0;
+        repeat (2) @(posedge clk);
+        @(negedge clk);
+        rst_n = 1'b1;
+
+        bus_read(8'h24, read_value);
+        if (read_value !== 32'h0)
+            $fatal(1, "STATUS should clear after reset during calculation");
+        bus_read(8'h28, read_value);
+        if (read_value !== 32'h0)
+            $fatal(1, "RESULT should clear after reset during calculation");
+        for (int i = 0; i < 4; i++) begin
+            bus_read(i * 4, read_value);
+            if (read_value !== 32'h0)
+                $fatal(1, "Weight register %0d should clear after reset", i);
+            bus_read(8'h10 + (i * 4), read_value);
+            if (read_value !== 32'h0)
+                $fatal(1, "Activation register %0d should clear after reset", i);
+        end
+        $display("[%0.0f ns] PASS: reset aborted the calculation and cleared all registers",
+                 $realtime);
+
+        // A new operation proves inputs can be loaded and calculations restarted.
         // [2,0,-1,3] dot [4,7,5,2] = 8 + 0 - 5 + 6 = 9.
         $display("[%0.0f ns] Test 2: mixed-sign dot product = 9", $realtime);
         bus_write(8'h00, 32'd2);
