@@ -45,6 +45,18 @@ flowchart TB
     DEC -->|"Read data"| CPU
     STATUS -->|"Read data"| CPU
     RESULT -->|"Read data"| CPU
+
+    classDef cpu fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef interface fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef compute fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef control fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef output fill:#f3e8ff,stroke:#9333ea,color:#581c87
+
+    class CPU cpu
+    class DEC,REG interface
+    class MAC compute
+    class FSM control
+    class STATUS,RESULT output
 ```
 
 ## Interface and timing
