@@ -38,7 +38,10 @@ module mac_peripheral_tb;
             bus_we    = 1'b1;
             bus_addr  = address;
             bus_wdata = data;
-            @(negedge clk);
+            @(posedge clk);
+            #1;
+            $display("[%0.0f ns] BUS WRITE address=0x%02h data=0x%08h",
+                     $realtime, address, data);
             bus_cs    = 1'b0;
             bus_we    = 1'b0;
             bus_addr  = '0;
@@ -57,7 +60,10 @@ module mac_peripheral_tb;
             bus_addr = address;
             #1;
             data = bus_rdata;
-            @(negedge clk);
+            $display("[%0.0f ns] BUS READ  address=0x%02h data=0x%08h",
+                     $realtime, address, data);
+            @(posedge clk);
+            #1;
             bus_cs   = 1'b0;
             bus_addr = '0;
         end
@@ -67,6 +73,7 @@ module mac_peripheral_tb;
         begin
             timeout_count = 0;
             read_value = '0;
+            $display("[%0.0f ns] Waiting for DONE", $realtime);
             while ((read_value[1] !== 1'b1) && (timeout_count < 20)) begin
                 bus_read(8'h24, read_value);
                 timeout_count = timeout_count + 1;
@@ -75,6 +82,8 @@ module mac_peripheral_tb;
                 $fatal(1, "Timeout waiting for DONE");
             if (read_value[0] !== 1'b0)
                 $fatal(1, "BUSY should be low when DONE is asserted");
+            $display("[%0.0f ns] DONE observed after %0d status read(s)",
+                     $realtime, timeout_count);
         end
     endtask
 
@@ -84,13 +93,15 @@ module mac_peripheral_tb;
             if ($signed(read_value) !== expected)
                 $fatal(1, "RESULT mismatch: got %0d (0x%08h), expected %0d",
                        $signed(read_value), read_value, expected);
+            $display("PASS: RESULT is %0d (0x%08h)", $signed(read_value), read_value);
         end
     endtask
 
     initial begin
-        $display("Starting mac_peripheral_tb");
+        $display("[%0.0f ns] Starting mac_peripheral_tb", $realtime);
 
         // Reset and check reset status/result.
+        $display("[%0.0f ns] Checking reset STATUS and RESULT", $realtime);
         repeat (2) @(negedge clk);
         rst_n = 1'b1;
         bus_read(8'h24, read_value);
@@ -101,6 +112,7 @@ module mac_peripheral_tb;
             $fatal(1, "RESULT should be zero after reset");
 
         // First dot product: [1,2,3,4] dot [1,2,3,4] = 30.
+        $display("[%0.0f ns] Test 1: dot product [1,2,3,4] . [1,2,3,4]", $realtime);
         bus_write(8'h00, 32'd1);
         bus_write(8'h04, 32'd2);
         bus_write(8'h08, 32'd3);
@@ -112,7 +124,10 @@ module mac_peripheral_tb;
 
         bus_write(8'h20, 32'd1); // START
 
-        // The operation is now in progress. Both writes below must be ignored.
+        // The operation is now in progress. The back-to-back bus transfers
+        // below reach the peripheral before the MAC operation can complete.
+        $display("[%0.0f ns] Checking BUSY-time input and START writes are ignored",
+                 $realtime);
         bus_read(8'h24, read_value);
         if (read_value[0] !== 1'b1)
             $fatal(1, "BUSY was not asserted after START");
@@ -121,14 +136,18 @@ module mac_peripheral_tb;
         bus_write(8'h20, 32'd1);   // Second START must be ignored.
 
         bus_read(8'h24, read_value);
-        if (read_value[0] !== 1'b1)
-            $fatal(1, "Peripheral unexpectedly left BUSY state");
+        if ((read_value[1] !== 1'b1) || (read_value[0] !== 1'b0))
+            $fatal(1, "Busy START should be ignored and original operation should complete");
+        bus_read(8'h00, read_value);
+        if (read_value !== 32'd1)
+            $fatal(1, "Input write while BUSY should be ignored");
 
         wait_done();
         check_result(32'sd30);
 
         // A second operation proves that new inputs can be loaded after DONE.
         // [2,0,-1,3] dot [4,7,5,2] = 8 + 0 - 5 + 6 = 9.
+        $display("[%0.0f ns] Test 2: mixed-sign dot product = 9", $realtime);
         bus_write(8'h00, 32'd2);
         bus_write(8'h04, 32'd0);
         bus_write(8'h08, 32'h0000_00FF); // -1 as signed INT8
@@ -146,7 +165,19 @@ module mac_peripheral_tb;
         wait_done();
         check_result(32'sd9);
 
+        // INT8 minimum values exercise the full positive accumulator range.
+        $display("[%0.0f ns] Test 3: INT8 minimum values, expected result = 65536",
+                 $realtime);
+        for (int i = 0; i < 4; i++) begin
+            bus_write(8'h00 + (i * 4), 32'h0000_0080);
+            bus_write(8'h10 + (i * 4), 32'h0000_0080);
+        end
+        bus_write(8'h20, 32'd1);
+        wait_done();
+        check_result(32'sd65536);
+
         // Reset while idle clears status and result.
+        $display("[%0.0f ns] Checking reset clears STATUS and RESULT", $realtime);
         rst_n = 1'b0;
         repeat (2) @(negedge clk);
         rst_n = 1'b1;
