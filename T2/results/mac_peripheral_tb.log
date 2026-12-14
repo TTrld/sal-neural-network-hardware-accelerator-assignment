@@ -1,0 +1,117 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Mon Dec 14 17:47:06 2026
+# Process ID         : 11680
+# Current directory  : C:/Users/Thomas/Documents/Problemset/T2/results
+# Command line       : xsim.exe -log mac_peripheral_tb.log -mode tcl -source {xsim.dir/mac_peripheral_tb_results/xsim_script.tcl}
+# Log file           : C:/Users/Thomas/Documents/Problemset/T2/results/mac_peripheral_tb.log
+# Journal file       : C:/Users/Thomas/Documents/Problemset/T2/results\xsim.jou
+# Running On         : DEUS-EX-MACHINA
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 9600X 6-Core Processor             
+# CPU Frequency      : 3900 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 33396 MB
+# Swap memory        : 4563 MB
+# Total Virtual      : 37959 MB
+# Available Virtual  : 14489 MB
+#-----------------------------------------------------------
+source xsim.dir/mac_peripheral_tb_results/xsim_script.tcl
+# xsim {mac_peripheral_tb_results} -wdb {mac_peripheral_tb.wdb} -autoloadwcfg -tclbatch {run_mac_peripheral_tb.tcl}
+Time resolution is 1 ps
+source run_mac_peripheral_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##     if { [llength [get_objects]] > 0 } {
+##         add_wave /
+##         set_property needs_save false [current_wave_config]
+##     }
+## }
+## run all
+[0 ns] Starting mac_peripheral_tb
+[0 ns] Checking reset STATUS and RESULT
+[31 ns] BUS READ  address=0x24 data=0x00000000
+[41 ns] BUS READ  address=0x28 data=0x00000000
+[46 ns] Test 1: dot product [1,2,3,4] . [1,2,3,4]
+[56 ns] BUS WRITE address=0x00 data=0x00000001
+[66 ns] BUS WRITE address=0x04 data=0x00000002
+[76 ns] BUS WRITE address=0x08 data=0x00000003
+[86 ns] BUS WRITE address=0x0c data=0x00000004
+[96 ns] BUS WRITE address=0x10 data=0x00000001
+[106 ns] BUS WRITE address=0x14 data=0x00000002
+[116 ns] BUS WRITE address=0x18 data=0x00000003
+[126 ns] BUS WRITE address=0x1c data=0x00000004
+[136 ns] BUS WRITE address=0x20 data=0x00000001
+[136 ns] Checking BUSY-time input and START writes are ignored
+[141 ns] BUS READ  address=0x24 data=0x00000001
+[156 ns] BUS WRITE address=0x00 data=0x00000063
+[166 ns] BUS WRITE address=0x20 data=0x00000001
+[171 ns] BUS READ  address=0x24 data=0x00000002
+[181 ns] BUS READ  address=0x00 data=0x00000001
+[186 ns] Waiting for DONE
+[191 ns] BUS READ  address=0x24 data=0x00000002
+[196 ns] DONE observed after 1 status read(s)
+[201 ns] BUS READ  address=0x28 data=0x0000001e
+PASS: RESULT is 30 (0x0000001e)
+[206 ns] Reset-abort test: starting a calculation
+[216 ns] BUS WRITE address=0x20 data=0x00000001
+[221 ns] BUS READ  address=0x24 data=0x00000001
+[226 ns] Asserting reset while BUSY
+[261 ns] BUS READ  address=0x24 data=0x00000000
+[271 ns] BUS READ  address=0x28 data=0x00000000
+[281 ns] BUS READ  address=0x00 data=0x00000000
+[291 ns] BUS READ  address=0x10 data=0x00000000
+[301 ns] BUS READ  address=0x04 data=0x00000000
+[311 ns] BUS READ  address=0x14 data=0x00000000
+[321 ns] BUS READ  address=0x08 data=0x00000000
+[331 ns] BUS READ  address=0x18 data=0x00000000
+[341 ns] BUS READ  address=0x0c data=0x00000000
+[351 ns] BUS READ  address=0x1c data=0x00000000
+[356 ns] PASS: reset aborted the calculation and cleared all registers
+[356 ns] Test 2: mixed-sign dot product = 9
+[366 ns] BUS WRITE address=0x00 data=0x00000002
+[376 ns] BUS WRITE address=0x04 data=0x00000000
+[386 ns] BUS WRITE address=0x08 data=0x000000ff
+[396 ns] BUS WRITE address=0x0c data=0x00000003
+[406 ns] BUS WRITE address=0x10 data=0x00000004
+[416 ns] BUS WRITE address=0x14 data=0x00000007
+[426 ns] BUS WRITE address=0x18 data=0x00000005
+[436 ns] BUS WRITE address=0x1c data=0x00000002
+[446 ns] BUS WRITE address=0x20 data=0x00000001
+[451 ns] BUS READ  address=0x24 data=0x00000001
+[456 ns] Waiting for DONE
+[461 ns] BUS READ  address=0x24 data=0x00000001
+[471 ns] BUS READ  address=0x24 data=0x00000001
+[481 ns] BUS READ  address=0x24 data=0x00000002
+[486 ns] DONE observed after 3 status read(s)
+[491 ns] BUS READ  address=0x28 data=0x00000009
+PASS: RESULT is 9 (0x00000009)
+[496 ns] Test 3: INT8 minimum values, expected result = 65536
+[506 ns] BUS WRITE address=0x00 data=0x00000080
+[516 ns] BUS WRITE address=0x10 data=0x00000080
+[526 ns] BUS WRITE address=0x04 data=0x00000080
+[536 ns] BUS WRITE address=0x14 data=0x00000080
+[546 ns] BUS WRITE address=0x08 data=0x00000080
+[556 ns] BUS WRITE address=0x18 data=0x00000080
+[566 ns] BUS WRITE address=0x0c data=0x00000080
+[576 ns] BUS WRITE address=0x1c data=0x00000080
+[586 ns] BUS WRITE address=0x20 data=0x00000001
+[586 ns] Waiting for DONE
+[591 ns] BUS READ  address=0x24 data=0x00000001
+[601 ns] BUS READ  address=0x24 data=0x00000001
+[611 ns] BUS READ  address=0x24 data=0x00000001
+[621 ns] BUS READ  address=0x24 data=0x00000002
+[626 ns] DONE observed after 4 status read(s)
+[631 ns] BUS READ  address=0x28 data=0x00010000
+PASS: RESULT is 65536 (0x00010000)
+[636 ns] Checking reset clears STATUS and RESULT
+[661 ns] BUS READ  address=0x24 data=0x00000000
+[671 ns] BUS READ  address=0x28 data=0x00000000
+PASS: all peripheral tests completed successfully
+$finish called at time : 676 ns : File "C:/Users/Thomas/Documents/Problemset/T2/T2_CSR_MAC_unit/T2_CSR_MAC_unit.srcs/sim_1/imports/sim_1/mac_peripheral_tb.sv" Line 223
+xsim% INFO: [Common 17-206] Exiting xsim at Mon Dec 14 17:47:08 2026...

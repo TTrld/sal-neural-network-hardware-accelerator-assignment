@@ -1,0 +1,92 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Mon Dec 14 17:47:51 2026
+# Process ID         : 4652
+# Current directory  : C:/Users/Thomas/Documents/Problemset/T1/results
+# Command line       : xsim.exe -log mac_unit_tb_maxthroughput.log -mode tcl -source {xsim.dir/mac_unit_tb_maxthroughput_release/xsim_script.tcl}
+# Log file           : C:/Users/Thomas/Documents/Problemset/T1/results/mac_unit_tb_maxthroughput.log
+# Journal file       : C:/Users/Thomas/Documents/Problemset/T1/results\xsim.jou
+# Running On         : DEUS-EX-MACHINA
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 9600X 6-Core Processor             
+# CPU Frequency      : 3900 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 33396 MB
+# Swap memory        : 4563 MB
+# Total Virtual      : 37959 MB
+# Available Virtual  : 14464 MB
+#-----------------------------------------------------------
+source xsim.dir/mac_unit_tb_maxthroughput_release/xsim_script.tcl
+# xsim {mac_unit_tb_maxthroughput_release} -wdb {mac_unit_tb_maxthroughput.wdb} -autoloadwcfg -tclbatch {run_mac_unit_tb_maxthroughput.tcl}
+Time resolution is 1 ps
+source run_mac_unit_tb_maxthroughput.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##     if { [llength [get_objects]] > 0 } {
+##         add_wave /
+##         set_property needs_save false [current_wave_config]
+##     }
+## }
+## run all
+----------------------------------------
+STARTING MAXIMUM THROUGHPUT TEST
+----------------------------------------
+INPUT 1 | Expected = 106 | Time = 40000 ps
+INPUT 2 | Expected = 60 | Time = 50000 ps
+INPUT 3 | Expected = 30 | Time = 60000 ps
+INPUT 4 | Expected = 16 | Time = 70000 ps
+PASS: Output 1 | Result = 106 | Time = 75000 ps
+INPUT 5 | Expected = 18 | Time = 80000 ps
+PASS: Output 2 | Result = 60 | Time = 85000 ps
+INPUT 6 | Expected = 36 | Time = 90000 ps
+PASS: Output 3 | Result = 30 | Time = 95000 ps
+INPUT 7 | Expected = 70 | Time = 100000 ps
+PASS: Output 4 | Result = 16 | Time = 105000 ps
+INPUT 8 | Expected = 24 | Time = 110000 ps
+PASS: Output 5 | Result = 18 | Time = 115000 ps
+INPUT 9 | Expected = -22 | Time = 120000 ps
+PASS: Output 6 | Result = 36 | Time = 125000 ps
+INPUT 10 | Expected = -36 | Time = 130000 ps
+PASS: Output 7 | Result = 70 | Time = 135000 ps
+INPUT 11 | Expected = -2 | Time = 140000 ps
+PASS: Output 8 | Result = 24 | Time = 145000 ps
+INPUT 12 | Expected = -16 | Time = 150000 ps
+PASS: Output 9 | Result = -22 | Time = 155000 ps
+INPUT 13 | Expected = -14 | Time = 160000 ps
+PASS: Output 10 | Result = -36 | Time = 165000 ps
+INPUT 14 | Expected = -44 | Time = 170000 ps
+PASS: Output 11 | Result = -2 | Time = 175000 ps
+INPUT 15 | Expected = -42 | Time = 180000 ps
+PASS: Output 12 | Result = -16 | Time = 185000 ps
+INPUT 16 | Expected = 24 | Time = 190000 ps
+PASS: Output 13 | Result = -14 | Time = 195000 ps
+INPUT 17 | Expected = 106 | Time = 200000 ps
+PASS: Output 14 | Result = -44 | Time = 205000 ps
+INPUT 18 | Expected = 60 | Time = 210000 ps
+PASS: Output 15 | Result = -42 | Time = 215000 ps
+INPUT 19 | Expected = 30 | Time = 220000 ps
+PASS: Output 16 | Result = 24 | Time = 225000 ps
+INPUT 20 | Expected = 16 | Time = 230000 ps
+PASS: Output 17 | Result = 106 | Time = 235000 ps
+PASS: Output 18 | Result = 60 | Time = 245000 ps
+PASS: Output 19 | Result = 30 | Time = 255000 ps
+PASS: Output 20 | Result = 16 | Time = 265000 ps
+----------------------------------------
+THROUGHPUT TEST RESULTS
+----------------------------------------
+Transactions sent : 20
+Results received  : 20
+Errors            : 0
+Clock period      : 10 ns
+Clock frequency   : 100 MHz
+Input interval    : 10 ns
+Measured throughput: 100.00 M results/s
+SUCCESS: One result per clock cycle!
+----------------------------------------
+$finish called at time : 266 ns : File "C:/Users/Thomas/Documents/Problemset/T1/T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb_maxthroughput.sv" Line 205
+xsim% INFO: [Common 17-206] Exiting xsim at Mon Dec 14 17:47:53 2026...

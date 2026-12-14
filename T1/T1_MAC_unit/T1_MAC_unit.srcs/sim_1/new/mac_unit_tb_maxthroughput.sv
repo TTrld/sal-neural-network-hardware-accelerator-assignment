@@ -92,7 +92,7 @@ module mac_unit_tb_maxthroughput;
                 end
                 else begin
                     $display(
-                        "PASS: Output %0d | Result = %0d | Time = %0t",
+                        "PASS: Output %0d | Result = %0d | Time = %0t ps",
                         output_count + 1,
                         $signed(dot_product),
                         $time
@@ -155,7 +155,7 @@ module mac_unit_tb_maxthroughput;
             transaction_count++;
 
             $display(
-                "INPUT %0d | Expected = %0d | Time = %0t",
+                "INPUT %0d | Expected = %0d | Time = %0t ps",
                 t + 1,
                 calculate_dot_product(weights, activations),
                 $time
@@ -186,8 +186,8 @@ module mac_unit_tb_maxthroughput;
         $display("Clock frequency   : 100 MHz");
 
         $display(
-            "Input interval    : %0t ns",
-            10
+            "Input interval    : %0.0f ns",
+            10.0
         );
 
         $display(

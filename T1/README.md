@@ -180,7 +180,7 @@ The pipeline can therefore produce **100 million dot products per second**, assu
 | File | Purpose |
 |---|---|
 | `T1_MAC_unit/T1_MAC_unit.srcs/sources_1/new/mac_unit.sv` | Parameterized RTL implementation |
-| `T1_MAC_unit/T1_MAC_unit.srcs/sources_1/new/mac_unit_tb.sv` | Directed self-checking testbench |
+| `T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb.sv` | Directed self-checking testbench |
 | `T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb_maxthroughput.sv` | Maximum-throughput pipeline testbench |
 
 ### Maximum-throughput test
@@ -202,6 +202,20 @@ The RTL interface is:
 - `activations[N-1:0][7:0]`: signed activations
 - `valid_out`: output result valid
 - `dot_product[ACC_W-1:0]`: signed dot product
+
+## Saved simulation results
+
+The testbench console logs and Vivado waveform databases are saved under
+`T1/results/`.
+
+| Testbench | Log | Chronogram |
+|---|---|---|
+| Directed functional tests | [mac_unit_tb.log](./results/mac_unit_tb.log) | [mac_unit_tb.wdb](./results/mac_unit_tb.wdb) |
+| Maximum-throughput test | [mac_unit_tb_maxthroughput.log](./results/mac_unit_tb_maxthroughput.log) | [mac_unit_tb_maxthroughput.wdb](./results/mac_unit_tb_maxthroughput.wdb) |
+
+Open a `.wdb` file in Vivado using **File → Open Waveform Database**. The
+corresponding `.log` file contains the self-check results. The throughput run
+checks 20 transactions, 20 outputs, zero errors, and a 10 ns input interval.
 
 ## Synthesize a custom MAC unit
 

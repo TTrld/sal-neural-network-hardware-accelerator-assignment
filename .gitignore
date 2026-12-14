@@ -21,6 +21,14 @@
 *.vds
 *.rpt
 
+# Saved simulation deliverables
+!T1/results/mac_unit_tb.log
+!T1/results/mac_unit_tb.wdb
+!T1/results/mac_unit_tb_maxthroughput.log
+!T1/results/mac_unit_tb_maxthroughput.wdb
+!T2/results/mac_peripheral_tb.log
+!T2/results/mac_peripheral_tb.wdb
+
 # Python generated files
 .venv/
 __pycache__/

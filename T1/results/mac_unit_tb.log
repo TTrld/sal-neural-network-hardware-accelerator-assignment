@@ -1,0 +1,46 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Mon Dec 14 17:47:48 2026
+# Process ID         : 5960
+# Current directory  : C:/Users/Thomas/Documents/Problemset/T1/results
+# Command line       : xsim.exe -log mac_unit_tb.log -mode tcl -source {xsim.dir/mac_unit_tb_release/xsim_script.tcl}
+# Log file           : C:/Users/Thomas/Documents/Problemset/T1/results/mac_unit_tb.log
+# Journal file       : C:/Users/Thomas/Documents/Problemset/T1/results\xsim.jou
+# Running On         : DEUS-EX-MACHINA
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen 5 9600X 6-Core Processor             
+# CPU Frequency      : 3900 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 33396 MB
+# Swap memory        : 4563 MB
+# Total Virtual      : 37959 MB
+# Available Virtual  : 14383 MB
+#-----------------------------------------------------------
+source xsim.dir/mac_unit_tb_release/xsim_script.tcl
+# xsim {mac_unit_tb_release} -wdb {mac_unit_tb.wdb} -autoloadwcfg -tclbatch {run_mac_unit_tb.tcl}
+Time resolution is 1 ps
+source run_mac_unit_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##     if { [llength [get_objects]] > 0 } {
+##         add_wave /
+##         set_property needs_save false [current_wave_config]
+##     }
+## }
+## run all
+PASS: Normal calculation | Expected = 30 | Actual = 30
+PASS: Mixed signs | Expected = -25 | Actual = -25
+PASS: Zero inputs | Expected = 0 | Actual = 0
+PASS: Maximum positive INT8 | Expected = 64516 | Actual = 64516
+PASS: Minimum negative INT8 | Expected = 65536 | Actual = 65536
+PASS: Maximum negative products | Expected = -65024 | Actual = -65024
+--------------------------------
+ALL TESTS COMPLETED
+--------------------------------
+$finish called at time : 216 ns : File "C:/Users/Thomas/Documents/Problemset/T1/T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb.sv" Line 182
+xsim% INFO: [Common 17-206] Exiting xsim at Mon Dec 14 17:47:50 2026...

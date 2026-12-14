@@ -74,7 +74,7 @@ flowchart TB
 
 Writes are accepted on a rising edge when `bus_cs && bus_we` is true and the
 peripheral is not busy. Reads are combinational while `bus_cs` is high and
-`bus_we` is low. Register offsets are byte addresses spaced four bytes apart.
+`bus_we` is low.
 
 ## Register map
 
@@ -138,7 +138,7 @@ stateDiagram-v2
 ## Verification
 
 The self-checking peripheral testbench writes and reads the memory-mapped
-registers and checks status and result values against expected results.
+registers and checks status and result values against expected results. Here is a summary of the test phases and expected results:
 
 | Test | Stimulus / behavior | Expected and checked result |
 |---|---|---|
@@ -184,6 +184,19 @@ phases, and checked results to the simulator console.
 The testbench source is
 `T2_CSR_MAC_unit/T2_CSR_MAC_unit.srcs/sim_1/imports/sim_1/mac_peripheral_tb.sv`.
 The integrated project was verified with Vivado XSim 2026.1.
+
+### Saved simulation results
+
+The integrated testbench log and Vivado waveform database are saved under
+`T2/results/`.
+
+| Testbench | Log | Chronogram |
+|---|---|---|
+| CSR peripheral integration | [mac_peripheral_tb.log](./results/mac_peripheral_tb.log) | [mac_peripheral_tb.wdb](./results/mac_peripheral_tb.wdb) |
+
+Open the `.wdb` file in Vivado using **File → Open Waveform Database**. The
+`.log` file shows the bus transactions, reset-abort check, expected results,
+and final PASS message.
 
 ## RTL and testbench file locations
 
