@@ -53,10 +53,10 @@ flowchart TB
     classDef output fill:#f3e8ff,stroke:#9333ea,color:#581c87
 
     class CPU cpu
-    class DEC,REG interface
+    class DEC,REG,RESULT interface
     class MAC compute
     class FSM control
-    class STATUS,RESULT output
+    class STATUS output
 ```
 
 ## Interface and timing
