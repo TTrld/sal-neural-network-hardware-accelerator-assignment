@@ -6,20 +6,13 @@ Design and implement a parameterized dot-product engine for signed 8-bit weights
 
 The deliverables are RTL, a self-checking testbench covering valid dot products, mixed signs, zeros, and extreme INT8 values, and a brief explanation of the pipeline stages.
 
-## Overview
-
-# 4-Element Pipelined MAC
+## 4-Element Pipelined MAC
 
 T1 implements a parameterized signed dot-product engine for INT8 weights and activations:
 
 ```text
 dot_product = sum(weights[i] * activations[i]) for i = 0 .. N-1
 ```
-
-## Block Diagram
-
-
-# 4-Element Pipelined MAC
 
 ## Block Diagram
 
@@ -136,35 +129,6 @@ flowchart TB
 
 
 
-<!-- ## Pipeline characteristics and data flow
-
-<table>
-<tr>
-<td valign="top">
-
-| Parameter | Value |
-|---|---|
-| Vector length | 4 |
-| Input data | Signed INT8 |
-| Number of multipliers | 4 |
-| Number of adders | 3 |
-| Product width | 16 bits |
-| Accumulator width | 18 bits |
-| Registered stages | 3 |
-| Pipeline latency | 2 clock periods from input sampling edge |
-| Maximum throughput | 1 result per clock cycle |
-
-</td>
-<td valign="top">
-
-1. **Stage 1:** Four multiplications are performed in parallel. Their 16-bit signed results are registered.
-2. **Stage 2:** Two parallel adders calculate partial sums. Both results are registered as 18-bit signed values.
-3. **Stage 3:** The final adder combines the partial sums. The 18-bit result is registered and `valid_out` indicates that it is valid.
-
-</td>
-</tr>
-</table> -->
-
 ## Throughput
 
 Once the pipeline is full, a new input vector can be accepted every clock cycle.
@@ -175,7 +139,7 @@ At a 100 MHz clock frequency:
 
 The pipeline can therefore produce **100 million dot products per second**, assuming timing closure at 100 MHz.
 
-## RTL
+## RTL and testbench file locations
 
 | File | Purpose |
 |---|---|
@@ -183,27 +147,72 @@ The pipeline can therefore produce **100 million dot products per second**, assu
 | `T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb.sv` | Directed self-checking testbench |
 | `T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb_maxthroughput.sv` | Maximum-throughput pipeline testbench |
 
-### Maximum-throughput test
+### Inputs and outputs
 
-Set `mac_unit_tb_maxthroughput.sv` as the Vivado simulation top to verify back-to-back operation. The test sends 20 transactions on consecutive rising-edge clock periods using a 100 MHz clock. An independent reference calculation queues each expected dot product, then a scoreboard compares every `valid_out` result in order.
+| Signal | Direction | Description |
+|---|---|---|
+| `clk` | Input | Rising-edge clock. |
+| `rst_n` | Input | Synchronous, active-low reset. |
+| `valid_in` | Input | High when the input vectors should be accepted. |
+| `weights[N-1:0][7:0]` | Input | Packed vector of signed INT8 weights; `N` defaults to 4. |
+| `activations[N-1:0][7:0]` | Input | Packed vector of signed INT8 activations; `N` defaults to 4. |
+| `valid_out` | Output | High when `dot_product` contains a valid result. |
+| `dot_product[ACC_W-1:0]` | Output | Signed dot product; `ACC_W` defaults to `16 + $clog2(N)`. |
 
-The test also reports the 10 ns input interval and the theoretical 100 million results-per-second throughput.
 
-## Vivado project
 
-Open `T1_MAC_unit/T1_MAC_unit.xpr` in Vivado. Set the desired testbench as the simulation top and run behavioral simulation.
 
-The RTL interface is:
 
-- `clk`: rising-edge clock
-- `rst_n`: synchronous active-low reset
-- `valid_in`: input vector valid
-- `weights[N-1:0][7:0]`: signed weights
-- `activations[N-1:0][7:0]`: signed activations
-- `valid_out`: output result valid
-- `dot_product[ACC_W-1:0]`: signed dot product
+## Verification
 
-## Saved simulation results
+The self-checking testbenches compare MAC outputs with independently calculated
+expected dot products. The directed tests cover signed values, zeros, and INT8
+extremes. The throughput test sends vectors on consecutive clock cycles and
+checks the ordered results with a scoreboard.
+
+| Test | Stimulus / behavior | Expected and checked result |
+|---|---|---|
+| Normal calculation | `[1, 2, 3, 4] · [1, 2, 3, 4]` | `30`. |
+| Mixed signs | `[-2, 3, -4, 5] · [3, -2, 2, -1]` | `-25`. |
+| Zero inputs | Zero weights with the mixed-sign activations. | `0`. |
+| Maximum positive INT8 | All weights and activations are `127`. | `64516`. |
+| Minimum negative INT8 | All weights and activations are `-128`. | `65536`. |
+| Maximum negative products | Weights are `-128`; activations are `127`. | `-65024`. |
+| Maximum throughput | 20 different input vectors, one accepted every clock cycle. | All 20 outputs match the scoreboard; zero errors and one result per cycle. |
+
+The directed testbench logs PASS/FAIL for each result and has a simulation
+watchdog. The throughput test reports the transaction and output counts,
+errors, clock period, and input interval.
+
+### Run the simulation
+
+1. Open `T1_MAC_unit/T1_MAC_unit.xpr` in Vivado.
+2. In Simulation Sources, select `mac_unit_tb` for the directed tests or
+   `mac_unit_tb_maxthroughput` for the back-to-back throughput test.
+3. Choose **Run Simulation → Run Behavioral Simulation**.
+4. Confirm the Tcl console reports all directed tests passing, or for the
+   throughput test:
+
+   ```text
+   Transactions sent : 20
+   Results received  : 20
+   Errors            : 0
+   SUCCESS: One result per clock cycle!
+   ```
+
+### Waveform / chronogram signals
+
+| Signal | What it shows |
+|---|---|
+| `clk` | 10 ns period (100 MHz). Inputs are sampled on rising edges. |
+| `rst_n` | Synchronous active-low reset; low across a rising edge resets the MAC. |
+| `valid_in` | Marks an input vector accepted on a rising edge. |
+| `weights[N-1:0][7:0]` | Packed signed INT8 weight vector sampled with `valid_in`. |
+| `activations[N-1:0][7:0]` | Packed signed INT8 activation vector sampled with `valid_in`. |
+| `valid_out` | High when the corresponding dot product is valid. |
+| `dot_product[ACC_W-1:0]` | Signed result associated with `valid_out`. |
+
+### Saved simulation results
 
 The testbench console logs and Vivado waveform databases are saved under
 `T1/results/`.
@@ -214,13 +223,22 @@ The testbench console logs and Vivado waveform databases are saved under
 | Maximum-throughput test | [mac_unit_tb_maxthroughput.log](./results/mac_unit_tb_maxthroughput.log) | [mac_unit_tb_maxthroughput.wdb](./results/mac_unit_tb_maxthroughput.wdb) |
 
 Open a `.wdb` file in Vivado using **File → Open Waveform Database**. The
-corresponding `.log` file contains the self-check results. The throughput run
-checks 20 transactions, 20 outputs, zero errors, and a 10 ns input interval.
+corresponding `.log` file contains the test output. The throughput run checks
+20 transactions, 20 outputs, zero errors, and a 10 ns input interval.
 
 ## Synthesize a custom MAC unit
 
-From the repository root, run the synthesis-only Tcl script in Vivado GUI mode. For example, to synthesize eight lanes:
+Since the MAC unit is parameterized, you can synthesize a custom configuration using the provided Tcl script. The script accepts two arguments: the number of vector lanes `N` and an optional accumulator width `ACC_W`. If `ACC_W` is not specified, it defaults to `16 + ceil(log2(N))`.
 
+
+
+Firstly make sure to set `$env:VIVADO` to the full path of `vivado.bat` before running these commands, for example:
+
+```powershell
+$env:VIVADO = "C:\AMDDesignTools\2026.1\Vivado\bin\vivado.bat"
+```
+
+From the repository root, run the synthesis-only Tcl script in Vivado GUI mode. For example, to synthesize eight lanes:
 ```powershell
 & $env:VIVADO -mode gui -source T1\python\vivado_synth_custom.tcl -tclargs 8
 ```
@@ -235,7 +253,8 @@ The script synthesizes the MAC RTL without running a testbench or behavioral sim
 
 For FPGA implementation, use `N=4`; larger vector lengths are not supported. (way too much I/O)
 
-## Run synthesis and RTL comparison
+
+## More Automation
 
 `python/run_mac_flow.py` creates an isolated build, generates seeded vectors, runs synthesis and behavioral simulation, and compares each RTL cycle with the Python model.
 
@@ -255,10 +274,6 @@ Useful arguments:
 --vivado      Path to vivado.bat or the Vivado executable
 ```
 
-Set `$env:VIVADO` to the full path of `vivado.bat` before running these commands, for example:
 
-```powershell
-$env:VIVADO = "C:\AMDDesignTools\2026.1\Vivado\bin\vivado.bat"
-```
 
 Generated output is written under `python/build/` and is excluded from Git.

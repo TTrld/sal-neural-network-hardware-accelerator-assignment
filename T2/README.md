@@ -59,23 +59,6 @@ flowchart TB
     class STATUS output
 ```
 
-## Interface and timing
-
-| Signal | Direction | Description |
-|---|---|---|
-| `clk` | Input | Rising-edge clock. |
-| `rst_n` | Input | Synchronous, active-low reset. |
-| `bus_cs` | Input | Selects an active bus access. |
-| `bus_we` | Input | High for write; low for read when `bus_cs` is high. |
-| `bus_addr[7:0]` | Input | Byte offset of the selected register. |
-| `bus_wdata[31:0]` | Input | Write data. The INT8 inputs use bits `[7:0]`. |
-| `bus_rdata[31:0]` | Output | Combinational read data for a selected read. |
-| `bus_ready` | Output | Tied high; accesses have no wait states. |
-
-Writes are accepted on a rising edge when `bus_cs && bus_we` is true and the
-peripheral is not busy. Reads are combinational while `bus_cs` is high and
-`bus_we` is low.
-
 ## Register map
 
 All registers are 32-bit bus locations. Weight and activation registers store
@@ -154,21 +137,6 @@ The testbench polls STATUS for up to 20 reads while waiting for DONE and fails
 with `$fatal` on a timeout or mismatch. It also logs bus transactions, test
 phases, and checked results to the simulator console.
 
-### Waveform / chronogram signals
-
-| Signal | What it shows |
-|---|---|
-| `clk` | 10 ns period; writes are sampled on rising edges. |
-| `rst_n` | Low across a rising edge resets the peripheral and cancels an active operation. |
-| `bus_cs` | High during a bus access. |
-| `bus_we` | High for writes; low for reads. |
-| `bus_addr[7:0]` | Selected register byte offset. |
-| `bus_wdata[31:0]` | Write payload; START is bit 0 at offset `0x20`. |
-| `bus_rdata[31:0]` | Read response; STATUS transitions from `0x1` (BUSY) to `0x2` (DONE). |
-| `bus_ready` | Always high; no wait cycles. |
-| `read_value[31:0]` | Testbench copy of the most recently read bus value. |
-| `timeout_count` | Number of STATUS reads in the current `wait_done` call; must remain below 20. |
-
 ### Run the simulation
 
 1. Open `T2_CSR_MAC_unit/T2_CSR_MAC_unit.xpr` in Vivado.
@@ -184,6 +152,21 @@ phases, and checked results to the simulator console.
 The testbench source is
 `T2_CSR_MAC_unit/T2_CSR_MAC_unit.srcs/sim_1/imports/sim_1/mac_peripheral_tb.sv`.
 The integrated project was verified with Vivado XSim 2026.1.
+
+### Waveform / chronogram signals
+
+| Signal | What it shows |
+|---|---|
+| `clk` | 10 ns period; writes are sampled on rising edges. |
+| `rst_n` | Low across a rising edge resets the peripheral and cancels an active operation. |
+| `bus_cs` | High during a bus access. |
+| `bus_we` | High for writes; low for reads. |
+| `bus_addr[7:0]` | Selected register byte offset. |
+| `bus_wdata[31:0]` | Write payload; START is bit 0 at offset `0x20`. |
+| `bus_rdata[31:0]` | Read response; STATUS transitions from `0x1` (BUSY) to `0x2` (DONE). |
+| `bus_ready` | Always high; no wait cycles. |
+| `read_value[31:0]` | Testbench copy of the most recently read bus value. |
+| `timeout_count` | Number of STATUS reads in the current `wait_done` call; must remain below 20. |
 
 ### Saved simulation results
 
@@ -207,3 +190,20 @@ and final PASS message.
 | `T2_CSR_MAC_unit/T2_CSR_MAC_unit.srcs/sources_1/mac_unit.sv` | MAC unit used by the T2 project. |
 | `T2_CSR_MAC_unit/T2_CSR_MAC_unit.srcs/sim_1/imports/sim_1/mac_peripheral_tb.sv` | Integrated peripheral self-checking testbench and current simulation top. |
 | `T2_CSR_MAC_unit/T2_CSR_MAC_unit.srcs/sim_1/imports/sim_1/mac_unit_tb.sv` | MAC unit testbench; disabled in the T2 project simulation set. |
+
+### Inputs and outputs
+
+| Signal | Direction | Description |
+|---|---|---|
+| `clk` | Input | Rising-edge clock. |
+| `rst_n` | Input | Synchronous, active-low reset. |
+| `bus_cs` | Input | Selects an active bus access. |
+| `bus_we` | Input | High for write; low for read when `bus_cs` is high. |
+| `bus_addr[7:0]` | Input | Byte offset of the selected register. |
+| `bus_wdata[31:0]` | Input | Write data. The INT8 inputs use bits `[7:0]`. |
+| `bus_rdata[31:0]` | Output | Combinational read data for a selected read. |
+| `bus_ready` | Output | Tied high; accesses have no wait states. |
+
+Writes are accepted on a rising edge when `bus_cs && bus_we` is true and the
+peripheral is not busy. Reads are combinational while `bus_cs` is high and
+`bus_we` is low.

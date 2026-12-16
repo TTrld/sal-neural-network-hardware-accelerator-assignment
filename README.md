@@ -1,19 +1,26 @@
-# Problem Set
+# SystemVerilog Hardware Design
 
-SystemVerilog hardware-design projects.
+## Junior Scientist Interview Assignment
 
-## Tasks
+This repository presents a two-part SystemVerilog hardware-design assignment.
+T1 implements a pipelined dot-product MAC that multiplies signed INT8 weights
+and activations across four lanes and accumulates the products into an 18-bit
+signed result. T2 integrates that MAC into a CPU-accessible memory-mapped
+peripheral with input, control, status, and result registers. Both projects
+include Vivado integration and self-checking simulation testbenches.
 
-- [T1 — Pipelined MAC dot-product unit](T1/README.md)
-- [T2 — Memory-Mapped Interface](T2/README.md)
+| Project | Focus | Highlights |
+|---|---|---|
+| [T1 — Pipelined MAC](T1/README.md) | Parameterized signed dot-product engine | Pipelined multipliers and adder tree; 18-bit result for `N = 4`; functional and back-to-back throughput tests. |
+| [T2 — CSR MAC Peripheral](T2/README.md) | Memory-mapped integration of the T1 MAC | Register map, zero-wait-state bus, IDLE/COMPUTE/DONE controller, busy protection, and reset-abort verification. |
 
-## T1 build
+## Open the projects in Vivado
 
-Open `T1/T1_MAC_unit/T1_MAC_unit.xpr` in Vivado. The RTL and testbench sources are under `T1/T1_MAC_unit/T1_MAC_unit.srcs/`.
+| Project | Vivado project file | Default simulation top |
+|---|---|---|
+| T1 | `T1/T1_MAC_unit/T1_MAC_unit.xpr` | `mac_unit_tb_maxthroughput` |
+| T2 | `T2/T2_CSR_MAC_unit/T2_CSR_MAC_unit.xpr` | `mac_peripheral_tb` |
 
-## T2 build
-
-Open `T2/T2_CSR_MAC_unit/T2_CSR_MAC_unit.xpr` in Vivado. The project is configured with `mac_peripheral` as the synthesis top and `mac_peripheral_tb` as the simulation top.
-
-Vivado-generated directories, logs, reports, and build outputs are excluded by `.gitignore`.
+Select a different simulation top in Simulation Sources to run another
+testbench. Vivado-generated build products are excluded by `.gitignore`.
 
