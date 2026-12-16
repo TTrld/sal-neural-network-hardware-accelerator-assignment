@@ -9,10 +9,13 @@ signed result. T2 integrates that MAC into a CPU-accessible memory-mapped
 peripheral with input, control, status, and result registers. Both projects
 include Vivado integration and self-checking simulation testbenches.
 
-| Project | Focus | Highlights |
-|---|---|---|
-| [T1 — Pipelined MAC](T1/README.md) | Parameterized signed dot-product engine | Pipelined multipliers and adder tree; 18-bit result for `N = 4`; functional and back-to-back throughput tests. |
-| [T2 — CSR MAC Peripheral](T2/README.md) | Memory-mapped integration of the T1 MAC | Register map, zero-wait-state bus, IDLE/COMPUTE/DONE controller, busy protection, and reset-abort verification. |
+
+
+## Tasks
+
+- [T1 — Pipelined MAC dot-product unit](T1/README.md)
+- [T2 — Memory-Mapped Interface](T2/README.md)
+
 
 ## Open the projects in Vivado
 
