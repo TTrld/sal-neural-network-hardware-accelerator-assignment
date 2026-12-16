@@ -139,29 +139,6 @@ At a 100 MHz clock frequency:
 
 The pipeline can therefore produce **100 million dot products per second**, assuming timing closure at 100 MHz.
 
-## RTL and testbench file locations
-
-| File | Purpose |
-|---|---|
-| `T1_MAC_unit/T1_MAC_unit.srcs/sources_1/new/mac_unit.sv` | Parameterized RTL implementation |
-| `T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb.sv` | Directed self-checking testbench |
-| `T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb_maxthroughput.sv` | Maximum-throughput pipeline testbench |
-
-### Inputs and outputs
-
-| Signal | Direction | Description |
-|---|---|---|
-| `clk` | Input | Rising-edge clock. |
-| `rst_n` | Input | Synchronous, active-low reset. |
-| `valid_in` | Input | High when the input vectors should be accepted. |
-| `weights[N-1:0][7:0]` | Input | Packed vector of signed INT8 weights; `N` defaults to 4. |
-| `activations[N-1:0][7:0]` | Input | Packed vector of signed INT8 activations; `N` defaults to 4. |
-| `valid_out` | Output | High when `dot_product` contains a valid result. |
-| `dot_product[ACC_W-1:0]` | Output | Signed dot product; `ACC_W` defaults to `16 + $clog2(N)`. |
-
-
-
-
 
 ## Verification
 
@@ -225,6 +202,26 @@ The testbench console logs and Vivado waveform databases are saved under
 Open a `.wdb` file in Vivado using **File → Open Waveform Database**. The
 corresponding `.log` file contains the test output. The throughput run checks
 20 transactions, 20 outputs, zero errors, and a 10 ns input interval.
+
+## RTL and testbench file locations
+
+| File | Purpose |
+|---|---|
+| `T1_MAC_unit/T1_MAC_unit.srcs/sources_1/new/mac_unit.sv` | Parameterized RTL implementation |
+| `T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb.sv` | Directed self-checking testbench |
+| `T1_MAC_unit/T1_MAC_unit.srcs/sim_1/new/mac_unit_tb_maxthroughput.sv` | Maximum-throughput pipeline testbench |
+
+### Inputs and outputs
+
+| Signal | Direction | Description |
+|---|---|---|
+| `clk` | Input | Rising-edge clock. |
+| `rst_n` | Input | Synchronous, active-low reset. |
+| `valid_in` | Input | High when the input vectors should be accepted. |
+| `weights[N-1:0][7:0]` | Input | Packed vector of signed INT8 weights; `N` defaults to 4. |
+| `activations[N-1:0][7:0]` | Input | Packed vector of signed INT8 activations; `N` defaults to 4. |
+| `valid_out` | Output | High when `dot_product` contains a valid result. |
+| `dot_product[ACC_W-1:0]` | Output | Signed dot product; `ACC_W` defaults to `16 + $clog2(N)`. |
 
 ## Synthesize a custom MAC unit
 
